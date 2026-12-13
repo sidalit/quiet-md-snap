@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Quiet
+Comment=Local notes
+Exec=quiet-md %U
+Icon=${SNAP}/meta/gui/quiet-md.png
+Terminal=false
+Categories=Office;TextEditor;
+MimeType=text/markdown;text/x-markdown;inode/directory;x-scheme-handler/quietmd;
+StartupWMClass=com.s1dashu.quietmd

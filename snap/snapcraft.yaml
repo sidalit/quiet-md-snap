@@ -1,0 +1,78 @@
+name: quiet-md
+base: core26
+version: '0.2.11'
+title: Quiet
+icon: snap/gui/quiet-md.png
+summary: Local-first notes, boards and tables
+description: |
+  Quiet keeps your notes in files and folders. Edit Markdown, draw on
+  boards, organize data in tables, or work with your notes using quiet-md.cli.
+  Optional cloud sync uses a Quiet account.
+license: MIT
+grade: stable
+confinement: strict
+website: https://quiet.md/
+source-code:
+  - https://github.com/s1dashu/quiet-md
+  - https://github.com/sidalit/quiet-md-snap
+issues:
+  - https://github.com/s1dashu/quiet-md/issues
+  - https://github.com/sidalit/quiet-md-snap/issues
+contact: https://github.com/sidalit/quiet-md-snap/issues
+
+platforms:
+  amd64:
+
+environment:
+  PATH: $SNAP/usr/bin:$PATH
+
+apps:
+  quiet-md:
+    command: bin/quiet_md
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - network-bind
+      - removable-media
+  cli:
+    command: bin/quiet
+    plugs:
+      - desktop
+      - home
+      - network
+      - network-bind
+      - removable-media
+    environment:
+      XDG_CONFIG_HOME: $SNAP_USER_DATA/.config
+      XDG_DATA_HOME: $SNAP_USER_DATA/.local/share
+
+parts:
+  quiet-md:
+    plugin: rust
+    source: https://github.com/s1dashu/quiet-md.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    rust-channel: '1.99.1'
+    build-environment:
+      - CARGO_BUILD_JOBS: '2'
+    build-packages:
+      - build-essential
+      - libfontconfig-dev
+      - libfreetype-dev
+      - libssl-dev
+      - libvulkan-dev
+      - libwayland-dev
+      - libx11-xcb-dev
+      - libxkbcommon-dev
+      - libxkbcommon-x11-dev
+    stage-packages:
+      - curl
+      - libxkbcommon-x11-0
+    override-build: |
+      cargo build --profile dist --locked -p quiet_md -p quiet_cli
+      install -Dm755 target/dist/quiet_md "$CRAFT_PART_INSTALL/bin/quiet_md"
+      install -Dm755 target/dist/quiet "$CRAFT_PART_INSTALL/bin/quiet"
+      install -Dm644 "$CRAFT_PROJECT_DIR/snap/gui/quiet-md.png" \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/256x256/apps/com.s1dashu.quietmd.png"
+      install -Dm644 -t "$CRAFT_PART_INSTALL/usr/share/doc/quiet-md" LICENSE THIRD_PARTY.md
