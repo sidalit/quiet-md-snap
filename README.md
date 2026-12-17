@@ -12,7 +12,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architecture: amd64](https://img.shields.io/badge/Architecture-amd64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [Quiet](https://github.com/s1dashu/quiet-md), a local-first editor for notes, boards and tables.
 
@@ -31,6 +31,10 @@ sudo snap install quiet-md
 Open **Quiet** from your application menu and select a folder in your home directory. Use `quiet-md.cli` for the command line tool.
 
 For notebooks on removable storage, run `sudo snap connect quiet-md:removable-media`.
+
+## Configure
+
+There are no `snap set` options.
 
 ## Limitations
 
