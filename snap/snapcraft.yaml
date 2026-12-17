@@ -53,7 +53,7 @@ parts:
     source: https://github.com/s1dashu/quiet-md.git
     source-tag: v$SNAPCRAFT_PROJECT_VERSION
     source-depth: 1
-    rust-channel: '1.99.1'
+    rust-channel: stable
     build-environment:
       - CARGO_BUILD_JOBS: '2'
     build-packages:
