@@ -5,9 +5,27 @@ title: Quiet
 icon: snap/gui/quiet-md.png
 summary: Local-first notes, boards and tables
 description: |
-  Quiet keeps your notes in files and folders. Edit Markdown, draw on
-  boards, organize data in tables, or work with your notes using quiet-md.cli.
-  Optional cloud sync uses a Quiet account.
+  Quiet is a local-first app for notes, boards and tables. Write in Markdown,
+  draw on boards and organize data in tables, all kept in your own files and
+  folders.
+
+  **Getting started**
+
+  Open Quiet from your application menu and select a folder in your home
+  directory. For optional cloud sync, sign in with your email address. To
+  work with your notes from a terminal:
+
+     quiet-md.cli ls
+     quiet-md.cli find meeting
+
+  **Access**
+
+  Quiet can open files in your home directory.
+
+  To also open files on USB drives and other removable media (/media, /mnt),
+  run:
+
+     sudo snap connect quiet-md:removable-media
 license: MIT
 grade: stable
 confinement: strict
