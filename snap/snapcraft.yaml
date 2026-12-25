@@ -12,8 +12,8 @@ description: |
   **Getting started**
 
   Open Quiet from your application menu and select a folder in your home
-  directory. For optional cloud sync, sign in with your email address. To
-  work with your notes from a terminal:
+  directory. For optional cloud sync, sign in with your email address. To work
+  with your notes from a terminal:
 
      quiet-md.cli ls
      quiet-md.cli find meeting
@@ -21,11 +21,6 @@ description: |
   **Access**
 
   Quiet can open files in your home directory.
-
-  To also open files on USB drives and other removable media (/media, /mnt),
-  run:
-
-     sudo snap connect quiet-md:removable-media
 license: MIT
 grade: stable
 confinement: strict
