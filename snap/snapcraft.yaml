@@ -1,6 +1,6 @@
 name: quiet-md
 base: core26
-version: '0.2.11'
+version: '0.2.17'
 title: Quiet
 icon: snap/gui/quiet-md.png
 summary: Local-first notes, boards and tables
